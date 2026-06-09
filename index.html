@@ -1,0 +1,1060 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+<meta name="theme-color" content="#0D0D1A">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<title>Maths Première — Révisions Bac</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;900&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.css">
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.js"></script>
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/contrib/auto-render.min.js"></script>
+<style>
+:root{
+  --bg:#0D0D1A;--bg2:#13132A;--bg3:#1A1A35;
+  --purple:#7C3AED;--purple-light:#A78BFA;
+  --cyan:#06B6D4;--cyan-light:#67E8F9;
+  --pink:#EC4899;--green:#10B981;--yellow:#F59E0B;
+  --text:#F1F5F9;--text-muted:#94A3B8;
+  --border:rgba(124,58,237,0.2);--glass:rgba(124,58,237,0.08);
+  --glass-border:rgba(167,139,250,0.15);
+  --radius:16px;--radius-sm:10px;
+}
+*{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent;}
+body{font-family:'Inter',sans-serif;background:var(--bg);color:var(--text);min-height:100vh;overflow-x:hidden;overscroll-behavior:none;}
+#bg-canvas{position:fixed;top:0;left:0;width:100%;height:100%;pointer-events:none;z-index:0;opacity:0.3;}
+#app{position:relative;z-index:1;max-width:480px;margin:0 auto;min-height:100vh;display:flex;flex-direction:column;}
+.app-header{padding:20px 20px 0;display:flex;align-items:center;justify-content:space-between;}
+.logo-wrap{display:flex;align-items:center;gap:10px;}
+.logo-icon{width:38px;height:38px;border-radius:10px;background:linear-gradient(135deg,var(--purple),var(--cyan));display:flex;align-items:center;justify-content:center;font-size:18px;font-weight:900;color:white;box-shadow:0 0 20px rgba(124,58,237,0.5);}
+.logo-text{font-size:13px;font-weight:600;color:var(--text-muted);letter-spacing:.05em;text-transform:uppercase;}
+.streak-badge{display:flex;align-items:center;gap:5px;background:rgba(245,158,11,.15);border:1px solid rgba(245,158,11,.3);border-radius:20px;padding:5px 12px;font-size:13px;font-weight:700;color:var(--yellow);}
+.tabs-scroll{padding:20px 20px 0;overflow-x:auto;display:flex;gap:8px;scrollbar-width:none;}
+.tabs-scroll::-webkit-scrollbar{display:none;}
+.tab-btn{flex-shrink:0;padding:9px 16px;border-radius:30px;border:1.5px solid transparent;background:var(--glass);color:var(--text-muted);font-size:13px;font-weight:600;cursor:pointer;transition:all .25s ease;white-space:nowrap;backdrop-filter:blur(8px);}
+.tab-btn.active{background:linear-gradient(135deg,var(--purple),#5B21B6);border-color:var(--purple-light);color:white;box-shadow:0 4px 20px rgba(124,58,237,.4);}
+.content{flex:1;padding:20px;display:none;}
+.content.active{display:block;}
+.hero-card{background:linear-gradient(135deg,rgba(124,58,237,.25),rgba(6,182,212,.15));border:1px solid var(--glass-border);border-radius:var(--radius);padding:24px;margin-bottom:20px;position:relative;overflow:hidden;backdrop-filter:blur(12px);}
+.hero-card::before{content:'';position:absolute;top:-50%;right:-20%;width:200px;height:200px;background:radial-gradient(circle,rgba(124,58,237,.3),transparent 70%);pointer-events:none;}
+.hero-title{font-size:24px;font-weight:900;line-height:1.2;margin-bottom:6px;}
+.hero-title span{background:linear-gradient(90deg,var(--purple-light),var(--cyan-light));-webkit-background-clip:text;-webkit-text-fill-color:transparent;}
+.hero-sub{font-size:13px;color:var(--text-muted);margin-bottom:20px;}
+.progress-row{display:flex;align-items:center;gap:10px;margin-bottom:8px;}
+.progress-label{font-size:12px;color:var(--text-muted);font-weight:500;flex:1;}
+.progress-pct{font-size:12px;font-weight:700;color:var(--purple-light);}
+.progress-bar{height:5px;background:rgba(255,255,255,.08);border-radius:10px;overflow:hidden;}
+.progress-fill{height:100%;border-radius:10px;background:linear-gradient(90deg,var(--purple),var(--cyan));transition:width 1s ease;}
+.section-title{font-size:16px;font-weight:700;margin-bottom:12px;display:flex;align-items:center;gap:8px;}
+.section-title::after{content:'';flex:1;height:1px;background:var(--border);}
+.chapter-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px;}
+.chapter-card{background:var(--bg3);border:1px solid var(--glass-border);border-radius:var(--radius-sm);padding:16px;cursor:pointer;transition:all .2s ease;position:relative;overflow:hidden;}
+.chapter-card:active{transform:scale(.96);}
+.chapter-card .icon{font-size:24px;margin-bottom:8px;}
+.chapter-card .name{font-size:13px;font-weight:600;line-height:1.3;}
+.chapter-card .count{font-size:11px;color:var(--text-muted);margin-top:4px;}
+.chapter-card .dot{position:absolute;top:10px;right:10px;width:8px;height:8px;border-radius:50%;}
+.dot-green{background:var(--green);box-shadow:0 0 8px var(--green);}
+.dot-yellow{background:var(--yellow);box-shadow:0 0 8px var(--yellow);}
+.dot-red{background:var(--pink);box-shadow:0 0 8px var(--pink);}
+.lesson-header{display:flex;align-items:center;gap:12px;margin-bottom:20px;}
+.back-btn{width:36px;height:36px;border-radius:50%;border:1px solid var(--border);background:var(--glass);display:flex;align-items:center;justify-content:center;cursor:pointer;font-size:16px;color:var(--text-muted);transition:all .2s;flex-shrink:0;}
+.back-btn:active{transform:scale(.9);background:var(--purple);color:white;}
+.lesson-title-wrap{flex:1;}
+.lesson-title{font-size:18px;font-weight:800;}
+.lesson-subtitle{font-size:12px;color:var(--text-muted);margin-top:2px;}
+.accordion-item{background:var(--bg3);border:1px solid var(--glass-border);border-radius:var(--radius-sm);margin-bottom:10px;overflow:hidden;}
+.accordion-head{padding:16px;display:flex;align-items:center;justify-content:space-between;cursor:pointer;user-select:none;}
+.accordion-head h3{font-size:14px;font-weight:600;display:flex;align-items:center;gap:8px;flex:1;margin-right:8px;}
+.accordion-arrow{font-size:12px;color:var(--text-muted);transition:transform .3s;flex-shrink:0;}
+.accordion-item.open .accordion-arrow{transform:rotate(180deg);}
+.accordion-body{padding:0 16px 16px;display:none;}
+.accordion-item.open .accordion-body{display:block;}
+.formula-box{background:rgba(124,58,237,.1);border:1px solid rgba(124,58,237,.3);border-radius:10px;padding:16px;margin:12px 0;text-align:center;font-size:14px;overflow-x:auto;}
+.key-point{background:rgba(6,182,212,.08);border-left:3px solid var(--cyan);border-radius:0 8px 8px 0;padding:12px 14px;margin:10px 0;font-size:13px;line-height:1.7;color:var(--text);}
+.warning-box{background:rgba(245,158,11,.08);border-left:3px solid var(--yellow);border-radius:0 8px 8px 0;padding:12px 14px;margin:10px 0;font-size:13px;line-height:1.7;color:var(--text);}
+.success-box{background:rgba(16,185,129,.08);border-left:3px solid var(--green);border-radius:0 8px 8px 0;padding:12px 14px;margin:10px 0;font-size:13px;line-height:1.7;color:var(--text);}
+.box-label{display:block;margin-bottom:5px;font-size:11px;text-transform:uppercase;letter-spacing:.06em;opacity:.65;font-weight:700;}
+.lesson-text{font-size:13px;line-height:1.7;color:var(--text-muted);margin-bottom:8px;}
+.deriv-table{width:100%;border-collapse:collapse;font-size:13px;margin:12px 0;}
+.deriv-table th{background:rgba(124,58,237,.2);padding:10px 12px;font-size:11px;text-transform:uppercase;letter-spacing:.05em;color:var(--purple-light);text-align:left;}
+.deriv-table td{padding:10px 12px;border-bottom:1px solid rgba(255,255,255,.05);color:var(--text);vertical-align:middle;}
+.deriv-table tr:last-child td{border-bottom:none;}
+.deriv-table tr:nth-child(even) td{background:rgba(255,255,255,.02);}
+.quiz-progress-bar{height:4px;background:rgba(255,255,255,.08);border-radius:10px;margin-bottom:24px;overflow:hidden;}
+.quiz-progress-fill{height:100%;background:linear-gradient(90deg,var(--purple),var(--cyan));border-radius:10px;transition:width .4s ease;}
+.quiz-counter{font-size:12px;color:var(--text-muted);margin-bottom:16px;font-weight:500;}
+.quiz-q{background:var(--bg3);border:1px solid var(--glass-border);border-radius:var(--radius);padding:20px;margin-bottom:20px;}
+.quiz-q-label{font-size:11px;font-weight:700;text-transform:uppercase;letter-spacing:.08em;color:var(--purple-light);margin-bottom:10px;}
+.quiz-q-text{font-size:15px;font-weight:600;line-height:1.5;}
+.quiz-formula{font-size:15px;margin-top:10px;text-align:center;overflow-x:auto;}
+.quiz-options{display:flex;flex-direction:column;gap:10px;}
+.quiz-option{padding:14px 18px;border-radius:var(--radius-sm);border:1.5px solid var(--glass-border);background:var(--bg3);cursor:pointer;font-size:14px;font-weight:500;transition:all .2s;text-align:left;color:var(--text);display:flex;align-items:center;gap:12px;}
+.quiz-option:active{transform:scale(.98);}
+.quiz-option .opt-letter{width:28px;height:28px;border-radius:50%;background:rgba(255,255,255,.06);display:flex;align-items:center;justify-content:center;font-size:12px;font-weight:700;flex-shrink:0;}
+.quiz-option.correct{border-color:var(--green);background:rgba(16,185,129,.12);}
+.quiz-option.correct .opt-letter{background:var(--green);color:white;}
+.quiz-option.wrong{border-color:var(--pink);background:rgba(236,72,153,.12);}
+.quiz-option.wrong .opt-letter{background:var(--pink);color:white;}
+.quiz-explanation{margin-top:14px;padding:14px;background:rgba(124,58,237,.1);border:1px solid rgba(124,58,237,.25);border-radius:var(--radius-sm);font-size:13px;line-height:1.6;display:none;}
+.quiz-explanation.show{display:block;animation:fadeUp .3s ease;}
+@keyframes fadeUp{from{opacity:0;transform:translateY(6px);}to{opacity:1;transform:translateY(0);}}
+.quiz-nav{display:flex;gap:10px;margin-top:16px;}
+.btn-primary{flex:1;padding:15px;border-radius:var(--radius-sm);background:linear-gradient(135deg,var(--purple),#5B21B6);border:none;color:white;font-size:15px;font-weight:700;cursor:pointer;transition:all .2s;box-shadow:0 4px 20px rgba(124,58,237,.35);}
+.btn-primary:active{transform:scale(.97);}
+.btn-secondary{padding:15px 20px;border-radius:var(--radius-sm);background:var(--bg3);border:1.5px solid var(--border);color:var(--text-muted);font-size:14px;font-weight:600;cursor:pointer;transition:all .2s;}
+.btn-secondary:active{transform:scale(.97);}
+.result-card{text-align:center;padding:40px 24px;background:var(--bg3);border:1px solid var(--glass-border);border-radius:var(--radius);display:none;}
+.result-card.show{display:block;animation:fadeUp .4s ease;}
+.result-emoji{font-size:60px;margin-bottom:16px;}
+.result-score{font-size:48px;font-weight:900;}
+.result-label{font-size:14px;color:var(--text-muted);margin-bottom:24px;}
+.quiz-topic-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:20px;}
+.quiz-topic-btn{padding:16px 12px;border-radius:var(--radius-sm);background:var(--bg3);border:1.5px solid var(--glass-border);cursor:pointer;text-align:center;transition:all .2s;}
+.quiz-topic-btn:active{transform:scale(.96);}
+.quiz-topic-btn.selected{border-color:var(--purple);background:rgba(124,58,237,.15);box-shadow:0 0 20px rgba(124,58,237,.2);}
+.quiz-topic-btn .t-icon{font-size:24px;margin-bottom:6px;}
+.quiz-topic-btn .t-name{font-size:12px;font-weight:600;}
+.formula-category{margin-bottom:20px;}
+.formula-cat-title{font-size:13px;font-weight:700;color:var(--purple-light);text-transform:uppercase;letter-spacing:.08em;margin-bottom:12px;display:flex;align-items:center;gap:8px;}
+.formula-cat-title::after{content:'';flex:1;height:1px;background:rgba(167,139,250,.2);}
+.formula-card{background:var(--bg3);border:1px solid var(--glass-border);border-radius:var(--radius-sm);padding:14px 16px;margin-bottom:8px;transition:all .2s;}
+.formula-card:active{border-color:var(--purple);background:rgba(124,58,237,.1);}
+.formula-name{font-size:13px;font-weight:600;margin-bottom:8px;display:flex;align-items:center;justify-content:space-between;}
+.formula-math{text-align:center;font-size:14px;overflow-x:auto;}
+.fav-btn{background:none;border:none;cursor:pointer;font-size:16px;padding:0;transition:transform .2s;flex-shrink:0;}
+.fav-btn:active{transform:scale(1.3);}
+.graph-canvas-wrap{background:var(--bg3);border:1px solid var(--glass-border);border-radius:var(--radius);overflow:hidden;margin-bottom:16px;touch-action:none;}
+#graphCanvas{display:block;width:100%;}
+.graph-controls{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:12px;}
+.graph-input{flex:1;min-width:200px;padding:12px 14px;background:var(--bg3);border:1.5px solid var(--border);border-radius:var(--radius-sm);color:var(--text);font-size:14px;font-family:'Inter',monospace;outline:none;transition:border-color .2s;}
+.graph-input:focus{border-color:var(--purple);}
+.graph-btn{padding:12px 18px;border-radius:var(--radius-sm);background:linear-gradient(135deg,var(--purple),#5B21B6);border:none;color:white;font-weight:700;cursor:pointer;font-size:14px;transition:all .2s;}
+.graph-btn:active{transform:scale(.96);}
+.preset-row{display:flex;gap:8px;flex-wrap:wrap;}
+.preset-btn{padding:8px 12px;border-radius:20px;border:1px solid var(--border);background:var(--glass);color:var(--text-muted);font-size:12px;cursor:pointer;transition:all .2s;font-family:monospace;}
+.preset-btn:active{background:rgba(124,58,237,.3);color:var(--purple-light);border-color:var(--purple);}
+.bottom-nav{position:sticky;bottom:0;background:rgba(13,13,26,.92);backdrop-filter:blur(16px);border-top:1px solid var(--border);display:flex;padding:10px 0 max(10px,env(safe-area-inset-bottom));z-index:100;}
+.nav-item{flex:1;display:flex;flex-direction:column;align-items:center;gap:4px;cursor:pointer;padding:6px 4px;border-radius:var(--radius-sm);transition:all .2s;color:var(--text-muted);border:none;background:none;}
+.nav-item.active{color:var(--purple-light);}
+.nav-icon{font-size:22px;transition:transform .2s;}
+.nav-item.active .nav-icon{transform:translateY(-2px);}
+.nav-label{font-size:10px;font-weight:600;text-transform:uppercase;letter-spacing:.04em;}
+#quiz-topic-screen,#quiz-play-screen,#quiz-result-screen{display:none;}
+#quiz-topic-screen.show,#quiz-play-screen.show,#quiz-result-screen.show{display:block;}
+#lesson-view{display:none;}
+#lesson-view.show{display:block;}
+#home-view.hidden{display:none;}
+.tip-row{display:flex;gap:6px;flex-wrap:wrap;margin:10px 0;}
+.tip-chip{padding:5px 11px;border-radius:20px;background:rgba(124,58,237,.15);border:1px solid rgba(124,58,237,.3);font-size:11px;font-weight:600;color:var(--purple-light);}
+</style>
+</head>
+<body>
+<canvas id="bg-canvas"></canvas>
+<div id="app">
+
+<!-- HEADER -->
+<header class="app-header">
+  <div class="logo-wrap">
+    <div class="logo-icon">∑</div>
+    <div><div class="logo-text">Maths Spé · 1ère</div></div>
+  </div>
+  <div class="streak-badge">🔥 <span id="streak-num">3</span> jours</div>
+</header>
+
+<!-- TABS -->
+<nav class="tabs-scroll" id="main-tabs">
+  <button class="tab-btn active" data-tab="accueil">🏠 Accueil</button>
+  <button class="tab-btn" data-tab="cours">📚 Cours</button>
+  <button class="tab-btn" data-tab="quiz">🎯 Quiz</button>
+  <button class="tab-btn" data-tab="formules">✦ Formules</button>
+  <button class="tab-btn" data-tab="grapheur">📈 Grapheur</button>
+</nav>
+
+<!-- ═══ ACCUEIL ═══ -->
+<div class="content active" id="tab-accueil">
+  <div id="lesson-view">
+    <div class="lesson-header">
+      <button class="back-btn" id="back-from-lesson">←</button>
+      <div class="lesson-title-wrap">
+        <div class="lesson-title" id="lesson-view-title"></div>
+        <div class="lesson-subtitle" id="lesson-view-sub"></div>
+      </div>
+    </div>
+    <div id="lesson-view-body"></div>
+  </div>
+  <div id="home-view">
+    <div class="hero-card">
+      <div class="hero-title">Révise pour le <span>Bac 2025</span> ✦</div>
+      <div class="hero-sub">Première — Spécialité Mathématiques</div>
+      <div class="progress-row">
+        <span class="progress-label">Progression globale</span>
+        <span class="progress-pct" id="global-pct">0%</span>
+      </div>
+      <div class="progress-bar"><div class="progress-fill" id="global-bar" style="width:0%"></div></div>
+    </div>
+    <div class="section-title">Chapitres</div>
+    <div class="chapter-grid" id="chapter-grid"></div>
+  </div>
+</div>
+
+<!-- ═══ COURS ═══ -->
+<div class="content" id="tab-cours">
+  <div class="section-title">Programme complet</div>
+  <div id="cours-list"></div>
+</div>
+
+<!-- ═══ QUIZ ═══ -->
+<div class="content" id="tab-quiz">
+  <div id="quiz-topic-screen" class="show">
+    <div class="section-title">Choisir un thème</div>
+    <div class="quiz-topic-grid" id="quiz-topic-grid"></div>
+    <button class="btn-primary" id="start-quiz-btn">Lancer le Quiz 🚀</button>
+  </div>
+  <div id="quiz-play-screen">
+    <div class="quiz-progress-bar"><div class="quiz-progress-fill" id="qpf"></div></div>
+    <div class="quiz-counter" id="q-counter">Question 1/10</div>
+    <div class="quiz-q">
+      <div class="quiz-q-label">Question</div>
+      <div class="quiz-q-text" id="q-text"></div>
+      <div class="quiz-formula" id="q-formula"></div>
+    </div>
+    <div class="quiz-options" id="q-options"></div>
+    <div class="quiz-explanation" id="q-explanation"></div>
+    <div class="quiz-nav">
+      <button class="btn-secondary" id="quiz-skip-btn">Passer</button>
+      <button class="btn-primary" id="quiz-next-btn" disabled>Suivant →</button>
+    </div>
+  </div>
+  <div id="quiz-result-screen">
+    <div class="result-card show">
+      <div class="result-emoji" id="result-emoji">🎉</div>
+      <div class="result-score"><span id="result-correct">0</span>/<span id="result-total">10</span></div>
+      <div class="result-label" id="result-label"></div>
+      <div style="display:flex;gap:10px;justify-content:center;margin-bottom:20px">
+        <div style="text-align:center;padding:12px 20px;background:rgba(124,58,237,.1);border-radius:10px;border:1px solid rgba(124,58,237,.2)">
+          <div style="font-size:22px;font-weight:900;color:var(--purple-light)" id="res-pct">0%</div>
+          <div style="font-size:11px;color:var(--text-muted)">Réussite</div>
+        </div>
+        <div style="text-align:center;padding:12px 20px;background:rgba(16,185,129,.1);border-radius:10px;border:1px solid rgba(16,185,129,.2)">
+          <div style="font-size:22px;font-weight:900;color:var(--green)" id="res-time">0s</div>
+          <div style="font-size:11px;color:var(--text-muted)">Temps moy.</div>
+        </div>
+      </div>
+      <button class="btn-primary" id="retry-btn">Recommencer 🔄</button>
+    </div>
+  </div>
+</div>
+
+<!-- ═══ FORMULES ═══ -->
+<div class="content" id="tab-formules">
+  <div class="section-title">Formulaire complet</div>
+  <div id="formules-list"></div>
+</div>
+
+<!-- ═══ GRAPHEUR ═══ -->
+<div class="content" id="tab-grapheur">
+  <div class="section-title">Traceur de fonctions</div>
+  <div class="graph-canvas-wrap">
+    <canvas id="graphCanvas" width="440" height="300"></canvas>
+  </div>
+  <div class="graph-controls">
+    <input class="graph-input" id="fnInput" placeholder="Ex : x^2, sin(x), 1/x …" value="x^2 - 2*x - 3">
+    <button class="graph-btn" id="plotBtn">Tracer</button>
+  </div>
+  <div class="preset-row" id="preset-row"></div>
+  <div style="margin-top:12px;padding:12px;background:var(--bg3);border-radius:var(--radius-sm);border:1px solid var(--border);font-size:12px;color:var(--text-muted);line-height:1.8">
+    💡 <b style="color:var(--text)">Pinch</b> pour zoomer · <b style="color:var(--text)">Glisser</b> pour déplacer<br>
+    Syntaxe : <code style="color:var(--cyan-light)">x^2</code> · <code style="color:var(--cyan-light)">sin(x)</code> · <code style="color:var(--cyan-light)">cos(x)</code> · <code style="color:var(--cyan-light)">sqrt(x)</code> · <code style="color:var(--cyan-light)">abs(x)</code> · <code style="color:var(--cyan-light)">ln(x)</code> · <code style="color:var(--cyan-light)">exp(x)</code> · <code style="color:var(--cyan-light)">tan(x)</code>
+  </div>
+</div>
+
+<!-- BOTTOM NAV -->
+<nav class="bottom-nav">
+  <button class="nav-item active" data-nav="accueil"><span class="nav-icon">🏠</span><span class="nav-label">Accueil</span></button>
+  <button class="nav-item" data-nav="cours"><span class="nav-icon">📚</span><span class="nav-label">Cours</span></button>
+  <button class="nav-item" data-nav="quiz"><span class="nav-icon">🎯</span><span class="nav-label">Quiz</span></button>
+  <button class="nav-item" data-nav="formules"><span class="nav-icon">✦</span><span class="nav-label">Formules</span></button>
+  <button class="nav-item" data-nav="grapheur"><span class="nav-icon">📈</span><span class="nav-label">Grapheur</span></button>
+</nav>
+</div>
+
+<script>
+/* ════════════════════════════════════════
+   DATA — LESSONS
+════════════════════════════════════════ */
+const LESSONS = {
+deriv:{
+  title:'Dérivation',subtitle:'Fonctions, règles, applications',
+  sections:[
+    {title:'📐 Nombre dérivé — définition',body:`
+<p class="lesson-text">Le <b>nombre dérivé</b> de f en a est la limite du taux de variation de f en a quand h tend vers 0 :</p>
+<div class="formula-box">\\( f'(a) = \\lim_{h \\to 0} \\dfrac{f(a+h)-f(a)}{h} \\)</div>
+<div class="key-point"><span class="box-label">Interprétation géométrique</span>f'(a) est le <b>coefficient directeur de la tangente</b> à la courbe de f au point A(a ; f(a)).</div>
+<p class="lesson-text">Équation de la tangente en x = a :</p>
+<div class="formula-box">\\( y = f'(a)(x-a) + f(a) \\)</div>
+<div class="warning-box"><span class="box-label">⚠️ Existence</span>f n'est pas dérivable en a si cette limite n'existe pas (ex : f(x)=|x| en 0, f(x)=√x en 0).</div>`},
+    {title:'📋 Dérivées usuelles',body:`
+<table class="deriv-table">
+<tr><th>f(x)</th><th>f'(x)</th><th>Domaine</th></tr>
+<tr><td>k (constante)</td><td>0</td><td>ℝ</td></tr>
+<tr><td>x</td><td>1</td><td>ℝ</td></tr>
+<tr><td>xⁿ (n∈ℤ*)</td><td>nxⁿ⁻¹</td><td>ℝ (ou ℝ* si n<0)</td></tr>
+<tr><td>√x</td><td>1/(2√x)</td><td>]0;+∞[</td></tr>
+<tr><td>1/x</td><td>−1/x²</td><td>ℝ*</td></tr>
+<tr><td>1/xⁿ</td><td>−n/xⁿ⁺¹</td><td>ℝ*</td></tr>
+<tr><td>sin(x)</td><td>cos(x)</td><td>ℝ</td></tr>
+<tr><td>cos(x)</td><td>−sin(x)</td><td>ℝ</td></tr>
+<tr><td>eˣ</td><td>eˣ</td><td>ℝ</td></tr>
+<tr><td>ln(x)</td><td>1/x</td><td>]0;+∞[</td></tr>
+</table>`},
+    {title:'⚙️ Règles de dérivation',body:`
+<div class="key-point"><span class="box-label">Linéarité</span>\\((u+v)' = u' + v'\\) &nbsp;&nbsp; et &nbsp;&nbsp; \\((\\lambda u)' = \\lambda u'\\)</div>
+<div class="key-point"><span class="box-label">Produit</span>\\((uv)' = u'v + uv'\\)</div>
+<div class="key-point"><span class="box-label">Quotient</span>\\(\\left(\\dfrac{u}{v}\\right)' = \\dfrac{u'v - uv'}{v^2}\\quad (v \\neq 0)\\)</div>
+<div class="key-point"><span class="box-label">Composée (règle de la chaîne)</span>\\((f \\circ g)'(x) = g'(x) \\cdot f'(g(x))\\)</div>
+<table class="deriv-table" style="margin-top:12px">
+<tr><th>f(u)</th><th>(f(u))'</th></tr>
+<tr><td>uⁿ</td><td>n·u'·uⁿ⁻¹</td></tr>
+<tr><td>√u</td><td>u'/(2√u)</td></tr>
+<tr><td>1/u</td><td>−u'/u²</td></tr>
+<tr><td>eᵘ</td><td>u'·eᵘ</td></tr>
+<tr><td>ln(u)</td><td>u'/u</td></tr>
+<tr><td>sin(u)</td><td>u'·cos(u)</td></tr>
+<tr><td>cos(u)</td><td>−u'·sin(u)</td></tr>
+</table>
+<div class="warning-box"><span class="box-label">⚠️ Erreur fréquente</span>La dérivée de sin(3x) est 3·cos(3x), pas cos(3x). Le facteur de la dérivée intérieure ne doit pas être oublié !</div>`},
+    {title:'📊 Dérivée et variations',body:`
+<div class="key-point"><span class="box-label">Règle fondamentale</span>
+• f'(x) > 0 sur I &rarr; f est <b>strictement croissante</b> sur I<br>
+• f'(x) < 0 sur I &rarr; f est <b>strictement décroissante</b> sur I<br>
+• f'(x) = 0 sur I &rarr; f est <b>constante</b> sur I</div>
+<div class="success-box"><span class="box-label">Extremum local</span>Si f'(a) = 0 et que le signe de f' change en a, alors a est un extremum local.<br>
+• f' change de + en − &rarr; maximum local<br>
+• f' change de − en + &rarr; minimum local</div>
+<div class="warning-box"><span class="box-label">⚠️ Attention</span>f'(a) = 0 ne suffit pas pour conclure : si f' ne change pas de signe en a, c'est un point d'inflexion (ex : f(x) = x³ en 0).</div>`},
+    {title:'🧮 Exemples résolus',body:`
+<p class="lesson-text"><b>Exemple 1 :</b> Dériver f(x) = (2x+3)⁴</p>
+<div class="formula-box">\\(f'(x) = 4 \\cdot 2 \\cdot (2x+3)^3 = 8(2x+3)^3\\)</div>
+<p class="lesson-text"><b>Exemple 2 :</b> Dériver g(x) = e^(x²+1)</p>
+<div class="formula-box">\\(g'(x) = 2x \\cdot e^{x^2+1}\\)</div>
+<p class="lesson-text"><b>Exemple 3 :</b> Dériver h(x) = ln(3x−1)</p>
+<div class="formula-box">\\(h'(x) = \\dfrac{3}{3x-1}\\)</div>
+<p class="lesson-text"><b>Exemple 4 :</b> Dériver k(x) = x²·sin(x)</p>
+<div class="formula-box">\\(k'(x) = 2x\\sin(x) + x^2\\cos(x)\\)</div>`}
+  ]
+},
+
+second:{
+  title:'Second degré',subtitle:'Trinôme, discriminant, factorisation',
+  sections:[
+    {title:'📐 Définition et formes',body:`
+<p class="lesson-text">Un trinôme du second degré est une fonction f définie sur ℝ par :</p>
+<div class="formula-box">\\(f(x) = ax^2 + bx + c \\quad (a \\neq 0)\\)</div>
+<div class="key-point"><span class="box-label">Forme canonique</span>\\(f(x) = a\\left(x + \\dfrac{b}{2a}\\right)^2 - \\dfrac{\\Delta}{4a}\\)<br>Le sommet de la parabole est \\(S\\left(-\\dfrac{b}{2a}\\;;\;-\\dfrac{\\Delta}{4a}\\right)\\)</div>
+<div class="key-point"><span class="box-label">Axe de symétrie</span>La courbe est symétrique par rapport à la droite \\(x = -\\dfrac{b}{2a}\\)</div>`},
+    {title:'Δ Discriminant et racines',body:`
+<div class="formula-box">\\(\\Delta = b^2 - 4ac\\)</div>
+<table class="deriv-table">
+<tr><th>Valeur de Δ</th><th>Racines réelles</th><th>Forme factorisée</th></tr>
+<tr><td>Δ > 0</td><td>\\(x_1 = \\dfrac{-b-\\sqrt{\\Delta}}{2a}\\), \\(x_2 = \\dfrac{-b+\\sqrt{\\Delta}}{2a}\\)</td><td>\\(a(x-x_1)(x-x_2)\\)</td></tr>
+<tr><td>Δ = 0</td><td>\\(x_0 = -\\dfrac{b}{2a}\\) (racine double)</td><td>\\(a(x-x_0)^2\\)</td></tr>
+<tr><td>Δ < 0</td><td>Pas de racine réelle</td><td>Pas de factorisation réelle</td></tr>
+</table>
+<div class="key-point"><span class="box-label">Relations de Viète</span>\\(x_1 + x_2 = -\\dfrac{b}{a}\\) &nbsp;&nbsp; et &nbsp;&nbsp; \\(x_1 \\cdot x_2 = \\dfrac{c}{a}\\)</div>`},
+    {title:'📊 Signe du trinôme',body:`
+<div class="key-point"><span class="box-label">Règle du signe</span>Si Δ > 0 : le trinôme a le <b>signe de a</b> à l'extérieur des racines et le <b>signe opposé à a</b> entre les racines.<br>
+Si Δ ≤ 0 : le trinôme a le <b>signe de a</b> sur tout ℝ (sauf en x₀ si Δ=0).</div>
+<p class="lesson-text"><b>Méthode :</b> pour résoudre ax²+bx+c > 0 :</p>
+<div class="tip-row"><span class="tip-chip">1. Calculer Δ</span><span class="tip-chip">2. Trouver x₁, x₂</span><span class="tip-chip">3. Tableau de signes</span><span class="tip-chip">4. Conclure</span></div>`},
+    {title:'🧮 Exemples résolus',body:`
+<p class="lesson-text"><b>Résoudre :</b> 2x² − 5x + 2 = 0</p>
+<div class="formula-box">\\(\\Delta = 25 - 16 = 9\\)<br>\\(x_1 = \\dfrac{5-3}{4} = \\dfrac{1}{2} \\quad x_2 = \\dfrac{5+3}{4} = 2\\)</div>
+<p class="lesson-text"><b>Résoudre :</b> x² − 4x + 5 ≥ 0</p>
+<div class="formula-box">\\(\\Delta = 16 - 20 = -4 < 0\\) et \\(a = 1 > 0\\)<br>Donc \\(x^2-4x+5 > 0\\) pour tout \\(x \\in \\mathbb{R}\\)</div>`}
+  ]
+},
+
+trigo:{
+  title:'Trigonométrie',subtitle:'Cercle, formules, équations',
+  sections:[
+    {title:'🔵 Cercle trigonométrique et radians',body:`
+<p class="lesson-text">Le cercle trigonométrique est le cercle de centre O et de rayon 1. Les angles sont mesurés en <b>radians</b> dans le sens trigonométrique (antihoraire).</p>
+<div class="key-point"><span class="box-label">Conversion degrés ↔ radians</span>\\(\\text{rad} = \\text{deg} \\times \\dfrac{\\pi}{180}\\) &nbsp;&nbsp; et &nbsp;&nbsp; \\(\\text{deg} = \\text{rad} \\times \\dfrac{180}{\\pi}\\)</div>
+<table class="deriv-table">
+<tr><th>Degrés</th><th>Radians</th><th>cos</th><th>sin</th><th>tan</th></tr>
+<tr><td>0°</td><td>0</td><td>1</td><td>0</td><td>0</td></tr>
+<tr><td>30°</td><td>π/6</td><td>√3/2</td><td>1/2</td><td>1/√3</td></tr>
+<tr><td>45°</td><td>π/4</td><td>√2/2</td><td>√2/2</td><td>1</td></tr>
+<tr><td>60°</td><td>π/3</td><td>1/2</td><td>√3/2</td><td>√3</td></tr>
+<tr><td>90°</td><td>π/2</td><td>0</td><td>1</td><td>—</td></tr>
+<tr><td>120°</td><td>2π/3</td><td>−1/2</td><td>√3/2</td><td>−√3</td></tr>
+<tr><td>135°</td><td>3π/4</td><td>−√2/2</td><td>√2/2</td><td>−1</td></tr>
+<tr><td>150°</td><td>5π/6</td><td>−√3/2</td><td>1/2</td><td>−1/√3</td></tr>
+<tr><td>180°</td><td>π</td><td>−1</td><td>0</td><td>0</td></tr>
+</table>`},
+    {title:'📐 Formules fondamentales',body:`
+<div class="key-point"><span class="box-label">Relation de Pythagore</span>\\(\\cos^2 x + \\sin^2 x = 1\\)</div>
+<div class="key-point"><span class="box-label">Tangente</span>\\(\\tan x = \\dfrac{\\sin x}{\\cos x}\\quad (\\cos x \\neq 0)\\)<br>\\(1 + \\tan^2 x = \\dfrac{1}{\\cos^2 x}\\)</div>
+<div class="key-point"><span class="box-label">Formules de somme</span>
+\\(\\cos(a+b) = \\cos a\\cos b - \\sin a\\sin b\\)<br>
+\\(\\cos(a-b) = \\cos a\\cos b + \\sin a\\sin b\\)<br>
+\\(\\sin(a+b) = \\sin a\\cos b + \\cos a\\sin b\\)<br>
+\\(\\sin(a-b) = \\sin a\\cos b - \\cos a\\sin b\\)</div>
+<div class="key-point"><span class="box-label">Formules de duplication</span>
+\\(\\cos(2a) = \\cos^2 a - \\sin^2 a = 2\\cos^2 a - 1 = 1 - 2\\sin^2 a\\)<br>
+\\(\\sin(2a) = 2\\sin a\\cos a\\)<br>
+\\(\\tan(2a) = \\dfrac{2\\tan a}{1-\\tan^2 a}\\)</div>`},
+    {title:'📉 Propriétés des fonctions sin et cos',body:`
+<table class="deriv-table">
+<tr><th></th><th>cos(x)</th><th>sin(x)</th></tr>
+<tr><td>Domaine</td><td>ℝ</td><td>ℝ</td></tr>
+<tr><td>Période</td><td>2π</td><td>2π</td></tr>
+<tr><td>Parité</td><td>Paire : cos(−x)=cos(x)</td><td>Impaire : sin(−x)=−sin(x)</td></tr>
+<tr><td>Valeurs</td><td>[−1 ; 1]</td><td>[−1 ; 1]</td></tr>
+<tr><td>Dérivée</td><td>−sin(x)</td><td>cos(x)</td></tr>
+</table>
+<div class="key-point"><span class="box-label">Formules de symétrie</span>
+\\(\\cos(\\pi - x) = -\\cos x\\) &nbsp; \\(\\cos(\\pi + x) = -\\cos x\\)<br>
+\\(\\sin(\\pi - x) = \\sin x\\) &nbsp; \\(\\sin(\\pi + x) = -\\sin x\\)<br>
+\\(\\cos\\left(\\frac{\\pi}{2}-x\\right) = \\sin x\\) &nbsp; \\(\\sin\\left(\\frac{\\pi}{2}-x\\right) = \\cos x\\)</div>`},
+    {title:'🔎 Équations trigonométriques',body:`
+<div class="key-point"><span class="box-label">cos(x) = a (|a|≤1)</span>\\(x = \\pm \\arccos(a) + 2k\\pi,\\quad k \\in \\mathbb{Z}\\)</div>
+<div class="key-point"><span class="box-label">sin(x) = a (|a|≤1)</span>\\(x = \\arcsin(a) + 2k\\pi \\quad\\text{ou}\\quad x = \\pi - \\arcsin(a) + 2k\\pi\\)</div>
+<div class="key-point"><span class="box-label">Cas particuliers fréquents</span>
+\\(\\cos(x) = 0 \\Rightarrow x = \\dfrac{\\pi}{2} + k\\pi\\)<br>
+\\(\\sin(x) = 0 \\Rightarrow x = k\\pi\\)<br>
+\\(\\cos(x) = 1 \\Rightarrow x = 2k\\pi\\)<br>
+\\(\\cos(x) = -1 \\Rightarrow x = (2k+1)\\pi\\)</div>`}
+  ]
+},
+
+suite:{
+  title:'Suites numériques',subtitle:'Arithmétiques, géométriques, récurrence',
+  sections:[
+    {title:'📈 Définitions et notations',body:`
+<p class="lesson-text">Une <b>suite numérique</b> est une fonction de ℕ (ou d'une partie de ℕ) dans ℝ. On note (uₙ) la suite dont le terme général est uₙ.</p>
+<div class="key-point"><span class="box-label">Deux modes de définition</span>
+• <b>Terme général :</b> uₙ = f(n) — formule directe.<br>
+• <b>Par récurrence :</b> u₀ donné et uₙ₊₁ = g(uₙ) — chaque terme dépend du précédent.</div>
+<div class="key-point"><span class="box-label">Sens de variation</span>
+• Croissante si uₙ₊₁ − uₙ > 0 (ou uₙ₊₁/uₙ > 1 si uₙ > 0)<br>
+• Décroissante si uₙ₊₁ − uₙ < 0<br>
+• Constante si uₙ₊₁ − uₙ = 0</div>`},
+    {title:'➕ Suites arithmétiques',body:`
+<p class="lesson-text">Une suite est <b>arithmétique</b> de raison r si : uₙ₊₁ = uₙ + r pour tout n.</p>
+<div class="formula-box">\\(u_n = u_0 + nr \\quad \\text{ou} \\quad u_n = u_p + (n-p)r\\)</div>
+<div class="key-point"><span class="box-label">Somme des termes consécutifs</span>\\(\\sum_{k=0}^{n} u_k = (n+1) \\cdot \\dfrac{u_0 + u_n}{2} = (n+1) \\cdot \\dfrac{\\text{1er terme} + \\text{dernier}}{2}\\)</div>
+<div class="success-box"><span class="box-label">Méthode</span>Pour montrer qu'une suite est arithmétique : calculer uₙ₊₁ − uₙ et vérifier que c'est une constante.</div>
+<p class="lesson-text"><b>Exemple :</b> u₀=2, r=3. Alors u₁=5, u₂=8, u₁₀=2+30=32.</p>`},
+    {title:'✖️ Suites géométriques',body:`
+<p class="lesson-text">Une suite est <b>géométrique</b> de raison q (q≠0) si : uₙ₊₁ = q·uₙ pour tout n.</p>
+<div class="formula-box">\\(u_n = u_0 \\cdot q^n \\quad \\text{ou} \\quad u_n = u_p \\cdot q^{n-p}\\)</div>
+<div class="key-point"><span class="box-label">Somme des termes consécutifs (q≠1)</span>\\(\\sum_{k=0}^{n} u_k = u_0 \\cdot \\dfrac{1-q^{n+1}}{1-q}\\)</div>
+<div class="key-point"><span class="box-label">Convergence</span>
+• Si |q| < 1 : uₙ → 0<br>
+• Si q = 1 : uₙ = u₀ (constante)<br>
+• Si |q| > 1 : |uₙ| → +∞</div>
+<div class="warning-box"><span class="box-label">⚠️ Somme de q⁰ à qⁿ</span>\\(1 + q + q^2 + \\cdots + q^n = \\dfrac{1-q^{n+1}}{1-q}\\quad (q \\neq 1)\\)</div>`},
+    {title:'🔢 Raisonnement par récurrence',body:`
+<div class="key-point"><span class="box-label">Les 3 étapes obligatoires</span>
+<b>1. Initialisation :</b> Vérifier que P(n₀) est vraie.<br>
+<b>2. Hérédité :</b> Supposer P(n) vraie pour un n≥n₀ fixé (hypothèse de récurrence), puis démontrer P(n+1).<br>
+<b>3. Conclusion :</b> Par le principe de récurrence, P(n) est vraie pour tout n≥n₀.</div>
+<div class="warning-box"><span class="box-label">⚠️ Rédaction</span>Ne pas écrire "P(n) est vraie donc P(n+1) est vraie". Il faut <i>partir</i> de P(n) et <i>arriver</i> à P(n+1) par un calcul explicite.</div>`},
+    {title:'∞ Limites de suites',body:`
+<table class="deriv-table">
+<tr><th>Suite</th><th>Limite</th></tr>
+<tr><td>uₙ = qⁿ, |q|&lt;1</td><td>0</td></tr>
+<tr><td>uₙ = qⁿ, q>1</td><td>+∞</td></tr>
+<tr><td>uₙ = n^k (k>0)</td><td>+∞</td></tr>
+<tr><td>uₙ = 1/nᵏ (k>0)</td><td>0</td></tr>
+<tr><td>uₙ = (−1)ⁿ</td><td>Pas de limite</td></tr>
+</table>
+<div class="key-point"><span class="box-label">Théorème des gendarmes</span>Si uₙ ≤ vₙ ≤ wₙ et que uₙ → ℓ et wₙ → ℓ, alors vₙ → ℓ.</div>`}
+  ]
+},
+
+exp:{
+  title:'Fonction Exponentielle',subtitle:'Définition, propriétés, applications',
+  sections:[
+    {title:'🔢 Définition et propriétés algébriques',body:`
+<p class="lesson-text">La <b>fonction exponentielle</b> (notée exp ou eˣ) est l'unique fonction dérivable sur ℝ telle que :</p>
+<div class="formula-box">\\(\\exp'(x) = \\exp(x) \\quad \\text{et} \\quad \\exp(0) = 1\\)</div>
+<div class="key-point"><span class="box-label">Propriétés algébriques fondamentales</span>
+\\(e^{a+b} = e^a \\cdot e^b\\)<br>
+\\(e^{a-b} = \\dfrac{e^a}{e^b}\\)<br>
+\\((e^a)^n = e^{na}\\)<br>
+\\(e^{-a} = \\dfrac{1}{e^a}\\)<br>
+\\(e^0 = 1 \\quad e^1 = e \\approx 2{,}718\\)</div>
+<div class="warning-box"><span class="box-label">⚠️ Erreurs courantes</span>
+• \\(e^{a+b} \\neq e^a + e^b\\)<br>
+• \\(e^{ab} \\neq (e^a)(e^b)\\quad\\) — c'est \\(e^{ab} = (e^a)^b\\)</div>`},
+    {title:'📊 Étude de la fonction',body:`
+<table class="deriv-table">
+<tr><th>Propriété</th><th>Résultat</th></tr>
+<tr><td>Domaine</td><td>ℝ</td></tr>
+<tr><td>Image</td><td>]0 ; +∞[</td></tr>
+<tr><td>Dérivée</td><td>eˣ (elle-même !)</td></tr>
+<tr><td>Croissance</td><td>Strictement croissante sur ℝ</td></tr>
+<tr><td>Convexité</td><td>Convexe sur ℝ (eˣ″ = eˣ > 0)</td></tr>
+<tr><td>lim x→−∞</td><td>0 (asymptote en y=0)</td></tr>
+<tr><td>lim x→+∞</td><td>+∞</td></tr>
+</table>`},
+    {title:'⚡ Dérivées composées',body:`
+<div class="key-point"><span class="box-label">Règle principale</span>Si u est dérivable, alors :\\((e^u)' = u' \\cdot e^u\\)</div>
+<table class="deriv-table">
+<tr><th>Fonction</th><th>Dérivée</th></tr>
+<tr><td>e^(3x)</td><td>3e^(3x)</td></tr>
+<tr><td>e^(x²+1)</td><td>2x·e^(x²+1)</td></tr>
+<tr><td>e^(sin x)</td><td>cos(x)·e^(sin x)</td></tr>
+<tr><td>e^(−x)</td><td>−e^(−x)</td></tr>
+<tr><td>x·eˣ</td><td>(1+x)eˣ</td></tr>
+<tr><td>eˣ/x</td><td>(x−1)eˣ/x²</td></tr>
+</table>`},
+    {title:'∞ Croissance comparée et limites',body:`
+<div class="key-point"><span class="box-label">Croissance comparée (à savoir absolument)</span>
+\\(\\lim_{x \\to +\\infty} \\dfrac{e^x}{x^n} = +\\infty\\) pour tout n ∈ ℕ* — l'exponentielle l'emporte sur tout polynôme.<br><br>
+\\(\\lim_{x \\to -\\infty} x^n e^x = 0\\) pour tout n ∈ ℕ* — l'exponentielle l'emporte sur tout polynôme en −∞.<br><br>
+\\(\\lim_{x \\to 0} \\dfrac{e^x - 1}{x} = 1\\) — limite remarquable fondamentale.</div>
+<div class="warning-box"><span class="box-label">⚠️ Forme indéterminée</span>Quand on a une forme ∞·0 ou 0/0 avec eˣ, utiliser la croissance comparée ou factoriser par eˣ.</div>`},
+    {title:'🔗 Lien avec ln',body:`
+<div class="key-point"><span class="box-label">Fonctions réciproques</span>exp et ln sont des fonctions réciproques l'une de l'autre :<br>
+\\(e^{\\ln(x)} = x \\quad (x > 0)\\)<br>
+\\(\\ln(e^x) = x \\quad (x \\in \\mathbb{R})\\)</div>
+<div class="key-point"><span class="box-label">Propriétés de ln</span>
+\\(\\ln(ab) = \\ln a + \\ln b\\)<br>
+\\(\\ln(a/b) = \\ln a - \\ln b\\)<br>
+\\(\\ln(a^n) = n\\ln a\\)<br>
+Dérivée : \\((\\ln x)' = 1/x\\) ; \\((\\ln u)' = u'/u\\)</div>`}
+  ]
+},
+
+probas:{
+  title:'Probabilités',subtitle:'Variables aléatoires, lois, statistiques',
+  sections:[
+    {title:'🎲 Variables aléatoires discrètes',body:`
+<p class="lesson-text">Une <b>variable aléatoire discrète</b> X est une fonction qui associe à chaque issue d'une expérience aléatoire un nombre réel. Sa <b>loi de probabilité</b> est donnée par le tableau des P(X = xᵢ).</p>
+<div class="key-point"><span class="box-label">Propriété fondamentale</span>\\(\\sum_i P(X = x_i) = 1\\) (la somme de toutes les probabilités vaut 1).</div>
+<div class="key-point"><span class="box-label">Espérance (moyenne)</span>\\(E(X) = \\sum_i x_i \\cdot P(X = x_i)\\)</div>
+<div class="key-point"><span class="box-label">Variance</span>\\(V(X) = E(X^2) - [E(X)]^2 = \\sum_i x_i^2 \\cdot P(X=x_i) - [E(X)]^2\\)</div>
+<div class="key-point"><span class="box-label">Écart-type</span>\\(\\sigma(X) = \\sqrt{V(X)}\\) — même unité que X.</div>`},
+    {title:'🔵 Loi de Bernoulli',body:`
+<p class="lesson-text">Une <b>épreuve de Bernoulli</b> est une expérience à deux issues : Succès (probabilité p) et Échec (probabilité 1−p).</p>
+<div class="key-point"><span class="box-label">Variable de Bernoulli X ~ B(p)</span>
+X = 1 (succès) avec P(X=1) = p<br>
+X = 0 (échec) avec P(X=0) = 1−p<br>
+E(X) = p &nbsp;&nbsp; V(X) = p(1−p)</div>`},
+    {title:'📊 Loi binomiale',body:`
+<p class="lesson-text">On répète <b>n fois de façon indépendante</b> une épreuve de Bernoulli de probabilité p. X = nombre de succès. Alors <b>X suit la loi binomiale B(n, p)</b>.</p>
+<div class="formula-box">\\(P(X = k) = \\binom{n}{k} p^k (1-p)^{n-k} \\quad k \\in \\{0,1,\\ldots,n\\}\\)</div>
+<div class="key-point"><span class="box-label">Coefficients binomiaux</span>\\(\\binom{n}{k} = \\dfrac{n!}{k!(n-k)!}\\)<br>
+Propriétés : \\(\\binom{n}{0}=\\binom{n}{n}=1\\) ; \\(\\binom{n}{1}=n\\) ; \\(\\binom{n}{k}=\\binom{n}{n-k}\\)</div>
+<div class="key-point"><span class="box-label">Paramètres de B(n,p)</span>\\(E(X) = np \\quad V(X) = np(1-p) \\quad \\sigma(X) = \\sqrt{np(1-p)}\\)</div>
+<div class="warning-box"><span class="box-label">⚠️ Conditions</span>Pour utiliser B(n,p), les épreuves doivent être <b>indépendantes</b> et de même probabilité p.</div>`},
+    {title:'📐 Probabilités conditionnelles',body:`
+<div class="key-point"><span class="box-label">Définition</span>\\(P_B(A) = P(A|B) = \\dfrac{P(A \\cap B)}{P(B)} \\quad (P(B) > 0)\\)</div>
+<div class="key-point"><span class="box-label">Formule des probabilités totales</span>Si (B₁, B₂, …, Bₙ) est une partition de l'univers :<br>
+\\(P(A) = P(A \\cap B_1) + P(A \\cap B_2) + \\cdots + P(A \\cap B_n)\\)<br>
+\\(= P(B_1)P_{B_1}(A) + P(B_2)P_{B_2}(A) + \\cdots\\)</div>
+<div class="key-point"><span class="box-label">Indépendance</span>A et B sont <b>indépendants</b> si et seulement si :<br>
+\\(P(A \\cap B) = P(A) \\cdot P(B)\\)</div>`},
+    {title:'🌟 Formule de Bayes',body:`
+<div class="formula-box">\\(P_A(B_i) = \\dfrac{P(B_i) \\cdot P_{B_i}(A)}{\\sum_j P(B_j) \\cdot P_{B_j}(A)}\\)</div>
+<div class="success-box"><span class="box-label">Méthode avec arbre</span>Pour les probabilités conditionnelles, un <b>arbre de probabilités</b> permet de lire directement P(A∩B) en multipliant les probabilités sur les branches.</div>
+<div class="warning-box"><span class="box-label">⚠️ Loi des grands nombres</span>Quand n → ∞, la fréquence d'un événement tend vers sa probabilité (loi faible des grands nombres).</div>`}
+  ]
+},
+
+geom:{
+  title:'Géométrie & Vecteurs',subtitle:'Vecteurs, droites, repérage',
+  sections:[
+    {title:'→ Vecteurs — bases',body:`
+<p class="lesson-text">Un <b>vecteur</b> est défini par une direction, un sens et une norme. Le vecteur \\(\\overrightarrow{AB}\\) a pour coordonnées \\((x_B - x_A ; y_B - y_A)\\).</p>
+<div class="key-point"><span class="box-label">Norme d'un vecteur</span>\\(\\|\\overrightarrow{u}\\| = \\sqrt{a^2 + b^2}\\) si \\(\\overrightarrow{u} = (a;b)\\)</div>
+<div class="key-point"><span class="box-label">Opérations</span>
+Addition : \\((a;b)+(c;d) = (a+c;b+d)\\)<br>
+Multiplication par scalaire : \\(k(a;b) = (ka;kb)\\)<br>
+Relation de Chasles : \\(\\overrightarrow{AC} = \\overrightarrow{AB} + \\overrightarrow{BC}\\)</div>`},
+    {title:'📏 Droites dans le plan',body:`
+<div class="key-point"><span class="box-label">Équation cartésienne</span>\\(ax + by + c = 0\\) — vecteur normal : \\(\\overrightarrow{n} = (a;b)\\)</div>
+<div class="key-point"><span class="box-label">Équation réduite</span>\\(y = mx + p\\) — pente m, ordonnée à l'origine p</div>
+<div class="key-point"><span class="box-label">Vecteur directeur</span>\\(\\overrightarrow{u} = (b;-a)\\) pour la droite ax+by+c=0</div>
+<div class="key-point"><span class="box-label">Parallélisme et perpendicularité</span>
+Deux droites sont <b>parallèles</b> si leurs vecteurs directeurs sont colinéaires.<br>
+Elles sont <b>perpendiculaires</b> si leurs vecteurs directeurs sont orthogonaux (produit scalaire = 0).</div>`},
+    {title:'⊙ Produit scalaire',body:`
+<div class="formula-box">\\(\\overrightarrow{u} \\cdot \\overrightarrow{v} = ab' + bb' \\quad \\text{si } \\overrightarrow{u}=(a;b), \\overrightarrow{v}=(a';b')\\)</div>
+<div class="formula-box">\\(\\overrightarrow{u} \\cdot \\overrightarrow{v} = \\|\\overrightarrow{u}\\|\\|\\overrightarrow{v}\\|\\cos\\theta\\)</div>
+<div class="key-point"><span class="box-label">Orthogonalité</span>\\(\\overrightarrow{u} \\perp \\overrightarrow{v} \\Leftrightarrow \\overrightarrow{u} \\cdot \\overrightarrow{v} = 0\\)</div>
+<div class="key-point"><span class="box-label">Identités remarquables vectorielles</span>
+\\(\\|\\overrightarrow{u}+\\overrightarrow{v}\\|^2 = \\|\\overrightarrow{u}\\|^2 + 2\\overrightarrow{u}\\cdot\\overrightarrow{v} + \\|\\overrightarrow{v}\\|^2\\)<br>
+\\(\\|\\overrightarrow{u}-\\overrightarrow{v}\\|^2 = \\|\\overrightarrow{u}\\|^2 - 2\\overrightarrow{u}\\cdot\\overrightarrow{v} + \\|\\overrightarrow{v}\\|^2\\)</div>`},
+    {title:'🔵 Cercles',body:`
+<div class="key-point"><span class="box-label">Équation du cercle</span>Cercle de centre \\(\\Omega(a;b)\\) et de rayon r :<br>
+\\((x-a)^2 + (y-b)^2 = r^2\\)</div>
+<div class="key-point"><span class="box-label">Angle inscrit dans un demi-cercle</span>Si AB est un diamètre du cercle, alors pour tout point M sur le cercle (M≠A,B) :<br>
+\\(\\overrightarrow{MA} \\cdot \\overrightarrow{MB} = 0\\) (angle droit en M)</div>`}
+  ]
+},
+
+fonc:{
+  title:'Fonctions — étude complète',subtitle:'Variations, limites, asymptotes',
+  sections:[
+    {title:'📊 Tableau de variations',body:`
+<p class="lesson-text">Un tableau de variations résume le comportement d'une fonction : domaine, signe de f', extrema, valeurs aux bornes.</p>
+<div class="key-point"><span class="box-label">Méthode complète</span>
+1. Déterminer le domaine de définition<br>
+2. Calculer f'(x)<br>
+3. Résoudre f'(x) = 0 et étudier le signe de f'<br>
+4. Dresser le tableau de variations<br>
+5. Chercher les asymptotes (limites aux bornes)</div>`},
+    {title:'∞ Limites et asymptotes',body:`
+<div class="key-point"><span class="box-label">Asymptote horizontale</span>Si \\(\\lim_{x\\to\\pm\\infty} f(x) = L\\), la droite y = L est asymptote horizontale.</div>
+<div class="key-point"><span class="box-label">Asymptote verticale</span>Si \\(\\lim_{x\\to a} f(x) = \\pm\\infty\\), la droite x = a est asymptote verticale.</div>
+<div class="key-point"><span class="box-label">Asymptote oblique</span>Si \\(\\lim_{x\\to\\infty}[f(x)-(ax+b)] = 0\\), la droite y = ax+b est asymptote oblique.</div>
+<div class="warning-box"><span class="box-label">⚠️ Formes indéterminées</span>∞−∞ ; ∞×0 ; 0/0 ; ∞/∞ → factoriser, utiliser règles de croissance, ou lever l'indétermination.</div>`},
+    {title:'📐 Parité et périodicité',body:`
+<div class="key-point"><span class="box-label">Fonction paire</span>f(−x) = f(x) pour tout x → courbe symétrique par rapport à l'axe Oy.</div>
+<div class="key-point"><span class="box-label">Fonction impaire</span>f(−x) = −f(x) pour tout x → courbe symétrique par rapport à l'origine O.</div>
+<div class="key-point"><span class="box-label">Fonction périodique</span>f(x+T) = f(x) pour tout x → on étudie f sur une période, puis on traduit.</div>`},
+    {title:'🔍 Fonctions usuelles — rappels',body:`
+<table class="deriv-table">
+<tr><th>Fonction</th><th>Domaine</th><th>Variations</th><th>Limites</th></tr>
+<tr><td>xⁿ (n pair)</td><td>ℝ</td><td>↘ sur ]−∞;0] puis ↗</td><td>+∞ en ±∞</td></tr>
+<tr><td>xⁿ (n impair)</td><td>ℝ</td><td>↗ sur ℝ</td><td>−∞/+∞</td></tr>
+<tr><td>√x</td><td>[0;+∞[</td><td>↗</td><td>+∞</td></tr>
+<tr><td>1/x</td><td>ℝ*</td><td>↘ sur chaque intervalle</td><td>0 en ±∞</td></tr>
+<tr><td>eˣ</td><td>ℝ</td><td>↗</td><td>0/+∞</td></tr>
+<tr><td>ln(x)</td><td>]0;+∞[</td><td>↗</td><td>−∞/+∞</td></tr>
+</table>`}
+  ]
+}
+};
+
+/* ════════════════════════════════════════
+   DATA — CHAPTERS
+════════════════════════════════════════ */
+const CHAPTERS=[
+  {id:'deriv',icon:'∂',name:'Dérivation',sub:'Fonctions & règles',color:'#7C3AED',dot:'green',formulas:10},
+  {id:'second',icon:'²',name:'Second degré',sub:'Trinôme & discriminant',color:'#06B6D4',dot:'green',formulas:6},
+  {id:'trigo',icon:'cos',name:'Trigonométrie',sub:'Cercle & formules',color:'#EC4899',dot:'yellow',formulas:12},
+  {id:'suite',icon:'∑',name:'Suites',sub:'Arithm., géom. & récurrence',color:'#10B981',dot:'yellow',formulas:8},
+  {id:'exp',icon:'eˣ',name:'Exponentielle',sub:'Propriétés & ln',color:'#F59E0B',dot:'red',formulas:7},
+  {id:'probas',icon:'P',name:'Probabilités',sub:'Loi binomiale & stats',color:'#8B5CF6',dot:'red',formulas:9},
+  {id:'geom',icon:'→',name:'Géométrie',sub:'Vecteurs & produit scalaire',color:'#06B6D4',dot:'yellow',formulas:8},
+  {id:'fonc',icon:'f(x)',name:'Fonctions',sub:'Variations & asymptotes',color:'#EC4899',dot:'green',formulas:6},
+];
+
+/* ════════════════════════════════════════
+   DATA — FORMULES
+════════════════════════════════════════ */
+const FORMULES=[
+  {cat:'Dérivation',items:[
+    {name:'Nombre dérivé',tex:"f'(a)=\\lim_{h\\to 0}\\frac{f(a+h)-f(a)}{h}"},
+    {name:'Équation de la tangente en a',tex:"y=f'(a)(x-a)+f(a)"},
+    {name:'Dérivée du produit',tex:"(uv)'=u'v+uv'"},
+    {name:'Dérivée du quotient',tex:"\\left(\\frac{u}{v}\\right)'=\\frac{u'v-uv'}{v^2}"},
+    {name:'Dérivée composée (f∘g)',tex:"(f\\circ g)'(x)=g'(x)\\cdot f'(g(x))"},
+    {name:'(uⁿ)\'',tex:"(u^n)'=nu'u^{n-1}"},
+    {name:'(√u)\'',tex:"(\\sqrt{u})'=\\frac{u'}{2\\sqrt{u}}"},
+    {name:'(eᵘ)\'',tex:"(e^u)'=u'e^u"},
+    {name:'(ln u)\'',tex:"(\\ln u)'=\\frac{u'}{u}"},
+    {name:'(sin u)\' et (cos u)\'',tex:"(\\sin u)'=u'\\cos u\\quad (\\cos u)'=-u'\\sin u"},
+  ]},
+  {cat:'Second degré',items:[
+    {name:'Forme générale',tex:"f(x)=ax^2+bx+c"},
+    {name:'Discriminant',tex:"\\Delta=b^2-4ac"},
+    {name:'Racines (Δ>0)',tex:"x_{1,2}=\\frac{-b\\pm\\sqrt{\\Delta}}{2a}"},
+    {name:'Racine double (Δ=0)',tex:"x_0=-\\frac{b}{2a}"},
+    {name:'Somme des racines',tex:"x_1+x_2=-\\frac{b}{a}"},
+    {name:'Produit des racines',tex:"x_1\\cdot x_2=\\frac{c}{a}"},
+    {name:'Forme canonique',tex:"a\\left(x+\\frac{b}{2a}\\right)^2-\\frac{\\Delta}{4a}"},
+    {name:'Forme factorisée (Δ>0)',tex:"a(x-x_1)(x-x_2)"},
+  ]},
+  {cat:'Trigonométrie',items:[
+    {name:'Relation fondamentale',tex:"\\cos^2 x+\\sin^2 x=1"},
+    {name:'Tangente',tex:"\\tan x=\\frac{\\sin x}{\\cos x}\\quad 1+\\tan^2 x=\\frac{1}{\\cos^2 x}"},
+    {name:'cos(a+b)',tex:"\\cos a\\cos b-\\sin a\\sin b"},
+    {name:'cos(a−b)',tex:"\\cos a\\cos b+\\sin a\\sin b"},
+    {name:'sin(a+b)',tex:"\\sin a\\cos b+\\cos a\\sin b"},
+    {name:'sin(a−b)',tex:"\\sin a\\cos b-\\cos a\\sin b"},
+    {name:'cos(2a)',tex:"2\\cos^2 a-1=1-2\\sin^2 a=\\cos^2 a-\\sin^2 a"},
+    {name:'sin(2a)',tex:"2\\sin a\\cos a"},
+    {name:'Valeurs : cos(π/3), sin(π/6)',tex:"\\cos(\\pi/3)=\\sin(\\pi/6)=\\frac{1}{2}"},
+    {name:'Valeurs : cos(π/4), sin(π/4)',tex:"\\cos(\\pi/4)=\\sin(\\pi/4)=\\frac{\\sqrt{2}}{2}"},
+    {name:'Valeurs : cos(π/6), sin(π/3)',tex:"\\cos(\\pi/6)=\\sin(\\pi/3)=\\frac{\\sqrt{3}}{2}"},
+  ]},
+  {cat:'Suites',items:[
+    {name:'Suite arithmétique — terme général',tex:"u_n=u_0+nr"},
+    {name:'Suite arithmétique — somme',tex:"S=\\frac{(n+1)(u_0+u_n)}{2}"},
+    {name:'Suite géométrique — terme général',tex:"u_n=u_0\\cdot q^n"},
+    {name:'Suite géométrique — somme',tex:"S=u_0\\cdot\\frac{1-q^{n+1}}{1-q}"},
+    {name:'Somme 1+q+…+qⁿ',tex:"1+q+q^2+\\cdots+q^n=\\frac{1-q^{n+1}}{1-q}"},
+  ]},
+  {cat:'Exponentielle & Logarithme',items:[
+    {name:'Propriété algébrique',tex:"e^{a+b}=e^a\\cdot e^b"},
+    {name:'Dérivée de eᵘ',tex:"(e^u)'=u'e^u"},
+    {name:'Croissance comparée',tex:"\\lim_{x\\to+\\infty}\\frac{e^x}{x^n}=+\\infty"},
+    {name:'Limite remarquable',tex:"\\lim_{x\\to 0}\\frac{e^x-1}{x}=1"},
+    {name:'Dérivée de ln(u)',tex:"(\\ln u)'=\\frac{u'}{u}"},
+    {name:'ln(ab)',tex:"\\ln(ab)=\\ln a+\\ln b"},
+    {name:'ln(a/b)',tex:"\\ln(a/b)=\\ln a-\\ln b"},
+    {name:'Réciproques',tex:"e^{\\ln x}=x\\quad\\ln(e^x)=x"},
+  ]},
+  {cat:'Probabilités',items:[
+    {name:'Espérance',tex:"E(X)=\\sum_i x_i P(X=x_i)"},
+    {name:'Variance',tex:"V(X)=E(X^2)-[E(X)]^2"},
+    {name:'Écart-type',tex:"\\sigma(X)=\\sqrt{V(X)}"},
+    {name:'Loi binomiale P(X=k)',tex:"P(X=k)=\\binom{n}{k}p^k(1-p)^{n-k}"},
+    {name:'Espérance B(n,p)',tex:"E(X)=np"},
+    {name:'Variance B(n,p)',tex:"V(X)=np(1-p)"},
+    {name:'Coefficient binomial',tex:"\\binom{n}{k}=\\frac{n!}{k!(n-k)!}"},
+    {name:'Probabilités conditionnelles',tex:"P(A|B)=\\frac{P(A\\cap B)}{P(B)}"},
+    {name:'Formule des probabilités totales',tex:"P(A)=\\sum_i P(B_i)P(A|B_i)"},
+  ]},
+  {cat:'Géométrie & Vecteurs',items:[
+    {name:'Norme d\'un vecteur',tex:"\\|\\vec{u}\\|=\\sqrt{a^2+b^2}"},
+    {name:'Produit scalaire (coordonnées)',tex:"\\vec{u}\\cdot\\vec{v}=aa'+bb'"},
+    {name:'Produit scalaire (angle)',tex:"\\vec{u}\\cdot\\vec{v}=\\|\\vec{u}\\|\\|\\vec{v}\\|\\cos\\theta"},
+    {name:'Orthogonalité',tex:"\\vec{u}\\perp\\vec{v}\\Leftrightarrow\\vec{u}\\cdot\\vec{v}=0"},
+    {name:'Équation cercle',tex:"(x-a)^2+(y-b)^2=r^2"},
+    {name:'Distance entre deux points',tex:"AB=\\sqrt{(x_B-x_A)^2+(y_B-y_A)^2}"},
+  ]},
+];
+
+/* ════════════════════════════════════════
+   DATA — QUIZ BANK (40+ questions)
+════════════════════════════════════════ */
+const QUIZ_BANK=[
+  // DÉRIVATION
+  {topic:'deriv',q:"Quelle est la dérivée de f(x) = x⁵ ?",formula:"f(x)=x^5",opts:["5x⁴","5x⁵","4x⁴","x⁶/6"],ans:0,exp:"Règle xⁿ → nxⁿ⁻¹ : (x⁵)' = 5x⁴."},
+  {topic:'deriv',q:"Quelle est la dérivée de f(x) = sin(2x) ?",formula:"f(x)=\\sin(2x)",opts:["cos(2x)","2cos(2x)","−sin(2x)","−2sin(2x)"],ans:1,exp:"Composée : (sin u)' = u'·cos(u). Ici u=2x, u'=2. Donc f'=2cos(2x)."},
+  {topic:'deriv',q:"La dérivée de f(x) = e^(3x+1) est :",formula:"f(x)=e^{3x+1}",opts:["3e^(3x+1)","e^(3x+1)","3e^(3x)","(3x+1)e^(3x)"],ans:0,exp:"(eᵘ)' = u'eᵘ avec u=3x+1, u'=3. Donc f'=3e^(3x+1)."},
+  {topic:'deriv',q:"La dérivée de f(x) = ln(5x) est :",formula:"f(x)=\\ln(5x)",opts:["1/x","5/x","1/(5x)","5·ln(x)"],ans:0,exp:"(ln u)' = u'/u avec u=5x, u'=5. Donc f'=5/(5x)=1/x."},
+  {topic:'deriv',q:"Si f'(x) > 0 sur ]a;b[, alors f est :",formula:"",opts:["Croissante sur ]a;b[","Décroissante sur ]a;b[","Constante sur ]a;b[","Convexe sur ]a;b["],ans:0,exp:"C'est la définition : f'(x) > 0 ⟺ f est strictement croissante."},
+  {topic:'deriv',q:"La dérivée de f(x) = (2x+1)⁴ est :",formula:"f(x)=(2x+1)^4",opts:["8(2x+1)³","4(2x+1)³","(2x+1)⁵/5","4(2x+1)⁴"],ans:0,exp:"(uⁿ)' = n·u'·uⁿ⁻¹ = 4·2·(2x+1)³ = 8(2x+1)³."},
+  {topic:'deriv',q:"La dérivée de f(x) = x·eˣ est :",formula:"f(x)=xe^x",opts:["(1+x)eˣ","xeˣ","eˣ","(x−1)eˣ"],ans:0,exp:"Règle du produit : (x)'·eˣ + x·(eˣ)' = eˣ + xeˣ = (1+x)eˣ."},
+  {topic:'deriv',q:"L'équation de la tangente à y=x² en x=2 est :",formula:"f(x)=x^2 \\text{ en } x=2",opts:["y=4x−4","y=2x+4","y=4x+4","y=2x−4"],ans:0,exp:"f'(x)=2x, f'(2)=4 ; f(2)=4. Tangente : y=4(x−2)+4=4x−4."},
+  // SECOND DEGRÉ
+  {topic:'second',q:"Le discriminant de 2x²−3x+1 vaut :",formula:"2x^2-3x+1",opts:["1","−1","9","17"],ans:0,exp:"Δ = (−3)²−4·2·1 = 9−8 = 1."},
+  {topic:'second',q:"Les racines de x²−5x+6=0 sont :",formula:"x^2-5x+6=0",opts:["2 et 3","1 et 6","−2 et −3","2 et −3"],ans:0,exp:"Δ=25−24=1. x₁=(5−1)/2=2 ; x₂=(5+1)/2=3. Vérif : 2+3=5 ✓ et 2·3=6 ✓."},
+  {topic:'second',q:"Pour x²−4x+5, le discriminant est :",formula:"x^2-4x+5",opts:["−4","4","−1","1"],ans:0,exp:"Δ = (−4)²−4·1·5 = 16−20 = −4 < 0. Pas de racine réelle."},
+  {topic:'second',q:"La forme canonique de x²−6x+7 est :",formula:"x^2-6x+7",opts:["(x−3)²−2","(x−3)²+2","(x+3)²−2","(x−6)²+7"],ans:0,exp:"x²−6x+7 = (x−3)²−9+7 = (x−3)²−2."},
+  {topic:'second',q:"Si x₁, x₂ racines de 3x²−6x+2 alors x₁+x₂=",formula:"3x^2-6x+2",opts:["2","−2","6","3"],ans:0,exp:"Somme des racines = −b/a = −(−6)/3 = 2."},
+  {topic:'second',q:"Pour Δ<0 avec a>0, le trinôme f(x)=ax²+bx+c est :",formula:"\\Delta<0,\\; a>0",opts:["Toujours > 0","Toujours < 0","Change de signe","S'annule une fois"],ans:0,exp:"Si Δ<0 et a>0, le trinôme est strictement positif sur ℝ (pas de racine réelle)."},
+  // TRIGONOMÉTRIE
+  {topic:'trigo',q:"cos(π/3) = ?",formula:"\\cos(\\pi/3)",opts:["1/2","√3/2","√2/2","1"],ans:0,exp:"cos(60°) = 1/2. Valeur fondamentale du cercle trigo."},
+  {topic:'trigo',q:"sin(π/4) = ?",formula:"\\sin(\\pi/4)",opts:["1/2","√3/2","√2/2","1"],ans:2,exp:"sin(45°) = √2/2. Sur le cercle, le point à π/4 est à égale distance des axes."},
+  {topic:'trigo',q:"cos²(x) + sin²(x) = ?",formula:"\\cos^2 x+\\sin^2 x",opts:["1","0","2","sin(2x)"],ans:0,exp:"Relation fondamentale de la trigonométrie, toujours vraie pour tout x."},
+  {topic:'trigo',q:"sin(2x) est égal à :",formula:"\\sin(2x)",opts:["2sin(x)cos(x)","cos²x−sin²x","sin²x−cos²x","2cos²x−1"],ans:0,exp:"Formule de duplication : sin(2a) = 2sin(a)cos(a)."},
+  {topic:'trigo',q:"cos(a−b) est égal à :",formula:"\\cos(a-b)",opts:["cosacosb+sinasinb","cosacosb−sinasinb","sinacosbcosasinb","−cos(a+b)"],ans:0,exp:"Formule de soustraction : cos(a−b) = cos a·cos b + sin a·sin b."},
+  {topic:'trigo',q:"tan(π/4) = ?",formula:"\\tan(\\pi/4)",opts:["1","√3","1/√3","0"],ans:0,exp:"tan(π/4) = sin(π/4)/cos(π/4) = (√2/2)/(√2/2) = 1."},
+  {topic:'trigo',q:"sin(π/6) = ?",formula:"\\sin(\\pi/6)",opts:["1/2","√3/2","√2/2","1"],ans:0,exp:"sin(30°) = 1/2. Valeur classique du cercle trigonométrique."},
+  // SUITES
+  {topic:'suite',q:"Suite arithmétique u₀=1, r=3. Alors u₅=?",formula:"u_0=1,\\;r=3",opts:["16","15","13","18"],ans:0,exp:"uₙ = u₀+nr. u₅ = 1+5×3 = 1+15 = 16."},
+  {topic:'suite',q:"Suite géométrique u₀=2, q=3. Alors u₄=?",formula:"u_0=2,\\;q=3",opts:["162","81","54","243"],ans:0,exp:"uₙ = u₀·qⁿ. u₄ = 2×3⁴ = 2×81 = 162."},
+  {topic:'suite',q:"La somme 1+2+3+…+n vaut :",formula:"\\sum_{k=1}^{n}k",opts:["n(n+1)/2","n²","n(n−1)/2","(n+1)²/2"],ans:0,exp:"Somme arithmétique de 1 à n : S = n·(1+n)/2 = n(n+1)/2."},
+  {topic:'suite',q:"Si uₙ₊₁ − uₙ = −2 pour tout n, la suite est :",formula:"u_{n+1}-u_n=-2",opts:["Arithmétique de raison −2","Géométrique de raison −2","Décroissante mais pas arithmétique","Constante"],ans:0,exp:"La différence entre termes consécutifs est constante (−2) : c'est une suite arithmétique de raison −2."},
+  {topic:'suite',q:"La suite uₙ = 0.5ⁿ converge vers :",formula:"u_n = 0{,}5^n",opts:["0","1","−1","+∞"],ans:0,exp:"Suite géométrique de raison q=0.5. Comme |q|<1, uₙ→0."},
+  // EXPONENTIELLE
+  {topic:'exp',q:"e^(a+b) est égal à :",formula:"e^{a+b}",opts:["eᵃ·eᵇ","eᵃ+eᵇ","e^(ab)","(e^a)^b"],ans:0,exp:"Propriété fondamentale : eᵃ⁺ᵇ = eᵃ·eᵇ."},
+  {topic:'exp',q:"La dérivée de f(x)=e^(x²) est :",formula:"f(x)=e^{x^2}",opts:["2x·e^(x²)","x²·e^(x²−1)","e^(x²)","2·e^(x²)"],ans:0,exp:"(eᵘ)' = u'·eᵘ avec u=x², u'=2x. Donc f'=2x·e^(x²)."},
+  {topic:'exp',q:"lim(x→+∞) eˣ/x² vaut :",formula:"\\lim_{x\\to+\\infty}\\frac{e^x}{x^2}",opts:["+∞","0","1","e"],ans:0,exp:"Croissance comparée : eˣ l'emporte sur tout polynôme. Limite = +∞."},
+  {topic:'exp',q:"e^0 vaut :",formula:"e^0",opts:["1","0","e","−1"],ans:0,exp:"Par définition, e⁰ = 1. Propriété fondamentale de l'exponentielle."},
+  {topic:'exp',q:"La dérivée de f(x)=x·eˣ en x=0 vaut :",formula:"f(x)=xe^x \\text{ en } x=0",opts:["1","0","e","−1"],ans:0,exp:"f'(x)=(1+x)eˣ. En x=0 : f'(0)=(1+0)·e⁰=1×1=1."},
+  {topic:'exp',q:"ln(e³) = ?",formula:"\\ln(e^3)",opts:["3","e³","1/3","3e"],ans:0,exp:"ln et exp sont fonctions réciproques : ln(eˣ) = x. Donc ln(e³) = 3."},
+  // PROBABILITÉS
+  {topic:'probas',q:"Pour X ~ B(10, 0.4), E(X) = ?",formula:"X\\sim\\mathcal{B}(10,0.4)",opts:["4","0.4","10","2.4"],ans:0,exp:"E(X) = np = 10×0.4 = 4."},
+  {topic:'probas',q:"Pour X ~ B(n,p), V(X) = ?",formula:"X\\sim\\mathcal{B}(n,p)",opts:["np(1−p)","np","√(np(1−p))","n²p"],ans:0,exp:"La variance de la loi binomiale est V(X) = np(1−p)."},
+  {topic:'probas',q:"C(5,2) = 5!/(2!·3!) = ?",formula:"\\binom{5}{2}",opts:["10","20","15","5"],ans:0,exp:"5!/(2!·3!) = (5×4)/(2×1) = 20/2 = 10."},
+  {topic:'probas',q:"P(A|B) = P(A∩B)/P(B) est :",formula:"P(A|B)",opts:["La probabilité de A sachant B","La probabilité de A et B","La probabilité de A ou B","P(B|A)"],ans:0,exp:"C'est la définition de la probabilité conditionnelle : probabilité de A sachant que B est réalisé."},
+  {topic:'probas',q:"Si A et B sont indépendants, P(A∩B) = ?",formula:"A,B \\text{ indépendants}",opts:["P(A)·P(B)","P(A)+P(B)","P(A|B)","P(A)−P(B)"],ans:0,exp:"A et B indépendants ⟺ P(A∩B) = P(A)·P(B). C'est la définition de l'indépendance."},
+  // GÉOMÉTRIE
+  {topic:'geom',q:"Si u=(3,4), la norme ‖u‖ vaut :",formula:"\\vec{u}=(3;4)",opts:["5","7","1","√7"],ans:0,exp:"‖u‖ = √(3²+4²) = √(9+16) = √25 = 5."},
+  {topic:'geom',q:"u=(1,2) et v=(−2,1). u·v = ?",formula:"\\vec{u}=(1;2),\\;\\vec{v}=(-2;1)",opts:["0","3","5","−3"],ans:0,exp:"Produit scalaire = 1×(−2)+2×1 = −2+2 = 0. Les vecteurs sont orthogonaux !"},
+  {topic:'geom',q:"Le milieu de A(2,4) et B(6,0) a pour coordonnées :",formula:"A(2;4),\\;B(6;0)",opts:["(4;2)","(8;4)","(4;4)","(2;2)"],ans:0,exp:"Milieu M : ((2+6)/2 ; (4+0)/2) = (4 ; 2)."},
+];
+
+/* ════════════════════════════════════════
+   STATE
+════════════════════════════════════════ */
+let state={done:new Set(['deriv','second','fonc']),favs:new Set(),streak:3,quizTopic:'all',currentQ:0,quizQs:[],answered:false,score:0,startTime:0,times:[]};
+
+/* ════════════════════════════════════════
+   BACKGROUND ANIMATION
+════════════════════════════════════════ */
+(function(){
+  const c=document.getElementById('bg-canvas'),ctx=c.getContext('2d');
+  const syms=['∂','∑','∫','√','π','Δ','∞','∈','≤','≥','f(x)','x²','eˣ','→','cos','sin','lim','ln','Δ','P(X)'];
+  const drops=[];
+  function resize(){c.width=window.innerWidth;c.height=window.innerHeight;}
+  resize();window.addEventListener('resize',resize);
+  for(let i=0;i<25;i++) drops.push({x:Math.random()*window.innerWidth,y:Math.random()*window.innerHeight,sym:syms[i%syms.length],speed:.3+Math.random()*.5,size:10+Math.random()*8,opacity:.12+Math.random()*.18});
+  function draw(){
+    ctx.clearRect(0,0,c.width,c.height);
+    drops.forEach(d=>{
+      ctx.save();ctx.globalAlpha=d.opacity;
+      ctx.fillStyle=Math.random()>.5?'#7C3AED':'#06B6D4';
+      ctx.font=d.size+'px Inter';ctx.fillText(d.sym,d.x,d.y);ctx.restore();
+      d.y+=d.speed;if(d.y>c.height+20){d.y=-20;d.x=Math.random()*c.width;}
+    });
+    requestAnimationFrame(draw);
+  }
+  draw();
+})();
+
+/* ════════════════════════════════════════
+   CHAPTERS
+════════════════════════════════════════ */
+function buildChapters(){
+  const g=document.getElementById('chapter-grid');g.innerHTML='';
+  CHAPTERS.forEach(ch=>{
+    const el=document.createElement('div');el.className='chapter-card';
+    el.innerHTML=`<div class="dot dot-${ch.dot}"></div><div class="icon" style="color:${ch.color}">${ch.icon}</div><div class="name">${ch.name}</div><div class="count">${ch.formulas} formules</div>`;
+    el.addEventListener('click',()=>openLesson(ch.id));
+    g.appendChild(el);
+  });updateProgress();
+}
+function updateProgress(){
+  const p=Math.round(state.done.size/CHAPTERS.length*100);
+  document.getElementById('global-pct').textContent=p+'%';
+  document.getElementById('global-bar').style.width=p+'%';
+}
+function openLesson(id){
+  const data=LESSONS[id];if(!data)return;
+  document.getElementById('home-view').classList.add('hidden');
+  document.getElementById('lesson-view').classList.add('show');
+  document.getElementById('lesson-view-title').textContent=data.title;
+  document.getElementById('lesson-view-sub').textContent=data.subtitle;
+  const body=document.getElementById('lesson-view-body');body.innerHTML='';
+  data.sections.forEach((s,i)=>{
+    const acc=document.createElement('div');acc.className='accordion-item'+(i===0?' open':'');
+    acc.innerHTML=`<div class="accordion-head"><h3>${s.title}</h3><span class="accordion-arrow">▼</span></div><div class="accordion-body">${s.body}</div>`;
+    acc.querySelector('.accordion-head').addEventListener('click',()=>acc.classList.toggle('open'));
+    body.appendChild(acc);
+  });
+  renderKatex(body);state.done.add(id);updateProgress();
+}
+document.getElementById('back-from-lesson').addEventListener('click',()=>{
+  document.getElementById('home-view').classList.remove('hidden');
+  document.getElementById('lesson-view').classList.remove('show');
+});
+
+/* ════════════════════════════════════════
+   COURS TAB
+════════════════════════════════════════ */
+function buildCours(){
+  const list=document.getElementById('cours-list');list.innerHTML='';
+  CHAPTERS.forEach(ch=>{
+    const el=document.createElement('div');el.className='accordion-item';el.style.marginBottom='10px';
+    el.innerHTML=`<div class="accordion-head"><h3><span style="font-size:18px;margin-right:6px;color:${ch.color||'var(--purple-light)'}">${ch.icon}</span>${ch.name}</h3><span class="accordion-arrow">▼</span></div><div class="accordion-body"><p style="font-size:13px;color:var(--text-muted);margin-bottom:12px">${ch.sub} · ${ch.formulas} formules</p><button class="btn-primary" style="font-size:13px;padding:11px" onclick="switchTab('accueil');setTimeout(()=>openLesson('${ch.id}'),50)">Ouvrir le cours →</button></div>`;
+    el.querySelector('.accordion-head').addEventListener('click',()=>el.classList.toggle('open'));
+    list.appendChild(el);
+  });
+}
+
+/* ════════════════════════════════════════
+   QUIZ
+════════════════════════════════════════ */
+function buildQuizTopics(){
+  const grid=document.getElementById('quiz-topic-grid');grid.innerHTML='';
+  const topics=[
+    {id:'all',icon:'🎲',name:'Tout le programme'},
+    {id:'deriv',icon:'∂',name:'Dérivation'},
+    {id:'second',icon:'²',name:'Second degré'},
+    {id:'trigo',icon:'cos',name:'Trigonométrie'},
+    {id:'suite',icon:'∑',name:'Suites'},
+    {id:'exp',icon:'eˣ',name:'Exponentielle'},
+    {id:'probas',icon:'P',name:'Probabilités'},
+    {id:'geom',icon:'→',name:'Géométrie'},
+  ];
+  topics.forEach(t=>{
+    const btn=document.createElement('div');
+    btn.className='quiz-topic-btn'+(t.id==='all'?' selected':'');
+    btn.dataset.id=t.id;
+    btn.innerHTML=`<div class="t-icon">${t.icon}</div><div class="t-name">${t.name}</div>`;
+    btn.addEventListener('click',()=>{
+      document.querySelectorAll('.quiz-topic-btn').forEach(b=>b.classList.remove('selected'));
+      btn.classList.add('selected');state.quizTopic=t.id;
+    });
+    grid.appendChild(btn);
+  });
+}
+document.getElementById('start-quiz-btn').addEventListener('click',()=>{
+  let bank=state.quizTopic==='all'?QUIZ_BANK:QUIZ_BANK.filter(q=>q.topic===state.quizTopic);
+  if(!bank.length)bank=QUIZ_BANK;
+  state.quizQs=shuffle([...bank]).slice(0,Math.min(10,bank.length));
+  state.currentQ=0;state.score=0;state.answered=false;state.times=[];
+  document.getElementById('quiz-topic-screen').classList.remove('show');
+  document.getElementById('quiz-play-screen').classList.add('show');
+  renderQuestion();
+});
+function shuffle(a){for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]];}return a;}
+function renderQuestion(){
+  const q=state.quizQs[state.currentQ],total=state.quizQs.length;
+  document.getElementById('qpf').style.width=(state.currentQ/total*100)+'%';
+  document.getElementById('q-counter').textContent=`Question ${state.currentQ+1}/${total}`;
+  document.getElementById('q-text').textContent=q.q;
+  const fEl=document.getElementById('q-formula');
+  fEl.innerHTML=q.formula?`\\(${q.formula}\\)`:'';
+  const opts=document.getElementById('q-options');opts.innerHTML='';
+  ['A','B','C','D'].forEach((l,i)=>{
+    if(i>=q.opts.length)return;
+    const btn=document.createElement('button');btn.className='quiz-option';
+    btn.innerHTML=`<span class="opt-letter">${l}</span>${q.opts[i]}`;
+    btn.addEventListener('click',()=>answerQ(i));opts.appendChild(btn);
+  });
+  document.getElementById('q-explanation').className='quiz-explanation';
+  document.getElementById('quiz-next-btn').disabled=true;
+  state.answered=false;state.startTime=Date.now();
+  if(window.renderMathInElement)renderKatex(document.getElementById('quiz-play-screen'));
+}
+function answerQ(idx){
+  if(state.answered)return;state.answered=true;
+  const q=state.quizQs[state.currentQ];
+  state.times.push((Date.now()-state.startTime)/1000);
+  document.querySelectorAll('.quiz-option').forEach((o,i)=>{
+    if(i===q.ans)o.classList.add('correct');
+    else if(i===idx)o.classList.add('wrong');
+    o.style.pointerEvents='none';
+  });
+  if(idx===q.ans)state.score++;
+  const exp=document.getElementById('q-explanation');
+  exp.textContent='💡 '+q.exp;exp.classList.add('show');
+  document.getElementById('quiz-next-btn').disabled=false;
+}
+document.getElementById('quiz-next-btn').addEventListener('click',()=>{
+  state.currentQ++;
+  if(state.currentQ>=state.quizQs.length){showResult();return;}
+  renderQuestion();
+});
+document.getElementById('quiz-skip-btn').addEventListener('click',()=>{
+  state.currentQ++;
+  if(state.currentQ>=state.quizQs.length){showResult();return;}
+  renderQuestion();
+});
+function showResult(){
+  document.getElementById('quiz-play-screen').classList.remove('show');
+  document.getElementById('quiz-result-screen').classList.add('show');
+  const total=state.quizQs.length,pct=Math.round(state.score/total*100);
+  document.getElementById('result-correct').textContent=state.score;
+  document.getElementById('result-total').textContent=total;
+  document.getElementById('res-pct').textContent=pct+'%';
+  const avg=state.times.length?(state.times.reduce((a,b)=>a+b,0)/state.times.length).toFixed(1):0;
+  document.getElementById('res-time').textContent=avg+'s';
+  const emojis=['😬','😕','🙂','😊','🎉'];
+  const labels=['À retravailler… courage !','Pas mal, continue !','Bien joué !','Très bien !','Parfait, le bac c\'est plié ! 🏆'];
+  const lvl=Math.min(4,Math.floor(pct/21));
+  document.getElementById('result-emoji').textContent=emojis[lvl];
+  document.getElementById('result-label').textContent=labels[lvl];
+}
+document.getElementById('retry-btn').addEventListener('click',()=>{
+  document.getElementById('quiz-result-screen').classList.remove('show');
+  document.getElementById('quiz-topic-screen').classList.add('show');
+});
+
+/* ════════════════════════════════════════
+   FORMULES
+════════════════════════════════════════ */
+function buildFormules(){
+  const list=document.getElementById('formules-list');list.innerHTML='';
+  FORMULES.forEach(cat=>{
+    const wrap=document.createElement('div');wrap.className='formula-category';
+    wrap.innerHTML=`<div class="formula-cat-title">${cat.cat}</div>`;
+    cat.items.forEach((f,i)=>{
+      const card=document.createElement('div');card.className='formula-card';
+      const favId=cat.cat+i;
+      card.innerHTML=`<div class="formula-name"><span>${f.name}</span><button class="fav-btn" data-id="${favId}">${state.favs.has(favId)?'⭐':'☆'}</button></div><div class="formula-math">\\(${f.tex}\\)</div>`;
+      card.querySelector('.fav-btn').addEventListener('click',e=>{
+        e.stopPropagation();
+        if(state.favs.has(favId))state.favs.delete(favId);else state.favs.add(favId);
+        e.target.textContent=state.favs.has(favId)?'⭐':'☆';
+      });
+      wrap.appendChild(card);
+    });
+    list.appendChild(wrap);
+  });
+  renderKatex(list);
+}
+
+/* ════════════════════════════════════════
+   GRAPHEUR
+════════════════════════════════════════ */
+(function(){
+  const canvas=document.getElementById('graphCanvas'),ctx=canvas.getContext('2d');
+  let W,H,scale=50,panX=0,panY=0,isDragging=false,lastX=0,lastY=0,pinching=false,lastDist=0;
+  let currentExpr='x^2 - 2*x - 3';
+  function evalFn(expr,x){
+    try{
+      const e=expr.replace(/\^/g,'**').replace(/\bsin\b/g,'Math.sin').replace(/\bcos\b/g,'Math.cos').replace(/\btan\b/g,'Math.tan').replace(/\bsqrt\b/g,'Math.sqrt').replace(/\babs\b/g,'Math.abs').replace(/\bln\b/g,'Math.log').replace(/\bexp\b/g,'Math.exp').replace(/\bpi\b/g,'Math.PI').replace(/(?<![a-zA-Z])e(?![a-zA-Z])/g,'Math.E');
+      return Function('x','return '+e)(x);
+    }catch{return NaN;}
+  }
+  function resize(){W=canvas.offsetWidth;H=Math.round(W*.68);canvas.width=W;canvas.height=H;draw();}
+  function draw(){
+    const ox=W/2+panX,oy=H/2+panY;
+    ctx.clearRect(0,0,W,H);
+    ctx.strokeStyle='rgba(255,255,255,0.05)';ctx.lineWidth=1;
+    for(let x=(W/2+panX)%scale;x<W;x+=scale){ctx.beginPath();ctx.moveTo(x,0);ctx.lineTo(x,H);ctx.stroke();}
+    for(let y=(H/2+panY)%scale;y<H;y+=scale){ctx.beginPath();ctx.moveTo(0,y);ctx.lineTo(W,y);ctx.stroke();}
+    ctx.strokeStyle='rgba(167,139,250,0.6)';ctx.lineWidth=1.5;
+    ctx.beginPath();ctx.moveTo(0,oy);ctx.lineTo(W,oy);ctx.stroke();
+    ctx.beginPath();ctx.moveTo(ox,0);ctx.lineTo(ox,H);ctx.stroke();
+    ctx.fillStyle='rgba(148,163,184,0.7)';ctx.font='10px Inter';ctx.textAlign='center';
+    for(let i=Math.floor(-ox/scale);i<(W-ox)/scale;i++){if(i===0)continue;const px=ox+i*scale;ctx.beginPath();ctx.moveTo(px,oy-3);ctx.lineTo(px,oy+3);ctx.strokeStyle='rgba(148,163,184,0.4)';ctx.lineWidth=1;ctx.stroke();ctx.fillText(i,px,oy+13);}
+    ctx.textAlign='right';
+    for(let i=Math.floor(-oy/scale);i<(H-oy)/scale;i++){if(i===0)continue;const py=oy+i*scale;ctx.beginPath();ctx.moveTo(ox-3,py);ctx.lineTo(ox+3,py);ctx.stroke();ctx.fillText(-i,ox-6,py+4);}
+    ctx.strokeStyle='#67E8F9';ctx.lineWidth=2.5;ctx.lineJoin='round';ctx.lineCap='round';
+    ctx.shadowColor='rgba(6,182,212,0.5)';ctx.shadowBlur=8;ctx.beginPath();let started=false;
+    for(let px=0;px<W;px++){const xVal=(px-ox)/scale,yVal=evalFn(currentExpr,xVal);if(isNaN(yVal)||!isFinite(yVal)||Math.abs(yVal)>1e6){started=false;continue;}const py=oy-yVal*scale;if(!started){ctx.moveTo(px,py);started=true;}else{ctx.lineTo(px,py);}}
+    ctx.stroke();ctx.shadowBlur=0;
+  }
+  const PRESETS=['x^2-2*x-3','sin(x)','cos(x)','tan(x)','sqrt(x)','1/x','abs(x)','ln(x)','exp(x)','x^3-3*x','sin(x)*exp(-x/3)'];
+  const prow=document.getElementById('preset-row');
+  PRESETS.forEach(p=>{const btn=document.createElement('button');btn.className='preset-btn';btn.textContent=p;btn.addEventListener('click',()=>{document.getElementById('fnInput').value=p;currentExpr=p;draw();});prow.appendChild(btn);});
+  document.getElementById('plotBtn').addEventListener('click',()=>{currentExpr=document.getElementById('fnInput').value;draw();});
+  document.getElementById('fnInput').addEventListener('keydown',e=>{if(e.key==='Enter'){currentExpr=e.target.value;draw();}});
+  canvas.addEventListener('touchstart',e=>{if(e.touches.length===1){isDragging=true;lastX=e.touches[0].clientX;lastY=e.touches[0].clientY;}if(e.touches.length===2){pinching=true;lastDist=Math.hypot(e.touches[0].clientX-e.touches[1].clientX,e.touches[0].clientY-e.touches[1].clientY);}},{passive:true});
+  canvas.addEventListener('touchmove',e=>{if(e.touches.length===1&&isDragging){panX+=e.touches[0].clientX-lastX;panY+=e.touches[0].clientY-lastY;lastX=e.touches[0].clientX;lastY=e.touches[0].clientY;draw();}if(e.touches.length===2&&pinching){const d=Math.hypot(e.touches[0].clientX-e.touches[1].clientX,e.touches[0].clientY-e.touches[1].clientY);scale=Math.min(200,Math.max(15,scale*d/lastDist));lastDist=d;draw();}},{passive:true});
+  canvas.addEventListener('touchend',()=>{isDragging=false;pinching=false;},{passive:true});
+  window.addEventListener('resize',resize);
+  setTimeout(()=>resize(),200);
+})();
+
+/* ════════════════════════════════════════
+   KATEX
+════════════════════════════════════════ */
+function renderKatex(el){
+  if(window.renderMathInElement){
+    renderMathInElement(el,{delimiters:[{left:'\\(',right:'\\)',display:false},{left:'\\[',right:'\\]',display:true},{left:'$$',right:'$$',display:true}],throwOnError:false});
+  }
+}
+
+/* ════════════════════════════════════════
+   TABS
+════════════════════════════════════════ */
+function switchTab(id){
+  document.querySelectorAll('.tab-btn').forEach(b=>b.classList.toggle('active',b.dataset.tab===id));
+  document.querySelectorAll('.content').forEach(c=>c.classList.toggle('active',c.id==='tab-'+id));
+  document.querySelectorAll('.nav-item').forEach(n=>n.classList.toggle('active',n.dataset.nav===id));
+  if(id==='grapheur')setTimeout(()=>window.dispatchEvent(new Event('resize')),100);
+  setTimeout(()=>renderKatex(document.body),120);
+}
+document.querySelectorAll('.tab-btn').forEach(b=>b.addEventListener('click',()=>switchTab(b.dataset.tab)));
+document.querySelectorAll('.nav-item').forEach(n=>n.addEventListener('click',()=>switchTab(n.dataset.nav)));
+
+/* ════════════════════════════════════════
+   INIT
+════════════════════════════════════════ */
+document.getElementById('streak-num').textContent=state.streak;
+buildChapters();buildCours();buildQuizTopics();buildFormules();
+window.addEventListener('load',()=>{
+  if(window.renderMathInElement){renderKatex(document.body);setTimeout(()=>renderKatex(document.body),600);}
+});
+</script>
+</body>
+</html>
